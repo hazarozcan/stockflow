@@ -19,8 +19,8 @@ public class Product {
 
     @Column(name = "product_name")
     private String productname;
-    
-    @Column(name = "barcode_number")
+
+    @Column(name = "barcode")
     private String barcodenumber;
 
     @Column(name = "cost_price")
@@ -35,6 +35,10 @@ public class Product {
     @Enumerated (EnumType.STRING) 
     @Column(name = "product_status")
     private ProductStatus productstatus;
+
+    protected Product(){
+
+    }
 
     public Product(String productname, String barcodenumber, double costprice, double saleprice, int stocklevel) {
 
