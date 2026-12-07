@@ -154,4 +154,7 @@ public class Product {
         return productname;
     }
 
+    public Long getId(){
+        return id;
+    }
 }
