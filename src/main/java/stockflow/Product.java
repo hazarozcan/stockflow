@@ -1,0 +1,153 @@
+package stockflow;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "products")
+public class Product {
+    
+    @Id 
+    @GeneratedValue(strategy = GenerationType.IDENTITY) 
+    private Long id;
+
+    @Column(name = "product_name")
+    private String productname;
+    
+    @Column(name = "barcode_number")
+    private String barcodenumber;
+
+    @Column(name = "cost_price")
+    private double costprice;
+
+    @Column(name = "sale_price")
+    private double saleprice;
+
+    @Column(name = "stock_level")
+    private int stocklevel;
+
+    @Enumerated (EnumType.STRING) 
+    @Column(name = "product_status")
+    private ProductStatus productstatus;
+
+    public Product(String productname, String barcodenumber, double costprice, double saleprice, int stocklevel) {
+
+        setProductname(productname);
+        setBarcodenumber(barcodenumber);
+        setCostprice(costprice);
+        setSaleprice(saleprice);
+        setStocklevel(stocklevel);
+        this.productstatus = ProductStatus.ACTIVE;
+
+    }
+
+    public void increaseStock(int amount) {
+        if (amount > 0) {
+            this.stocklevel = this.stocklevel + amount;
+        } else {
+            throw new IllegalArgumentException("enter a valid value");
+        }
+    }
+
+    public void decreaseStock(int amount) {
+
+        if (amount > 0 && this.stocklevel >= amount) {
+            this.stocklevel = this.stocklevel - amount;
+        } else {
+            throw new IllegalArgumentException("Please Enter a valid value");
+        }
+    }
+
+    public void setBarcodenumber(String barcodenumber) {
+
+        if (barcodenumber == null || barcodenumber.isEmpty()) {
+            throw new IllegalArgumentException("Please enter a valid value");
+        }
+        for (int i = 0; i < barcodenumber.length(); i++) {
+
+            if (!('0' <= barcodenumber.charAt(i) && barcodenumber.charAt(i) <= '9')) {
+
+                throw new IllegalArgumentException("Please enter only positive integers");
+            }
+        }
+        this.barcodenumber = barcodenumber;
+    }
+
+    public void setCostprice(double costprice) {
+        if (costprice > 0) {
+            this.costprice = costprice;
+
+        } else {
+            throw new IllegalArgumentException();
+        }
+    }
+
+    public void setSaleprice(double saleprice) {
+        if (saleprice > 0) {
+            this.saleprice = saleprice;
+
+        } else {
+            throw new IllegalArgumentException();
+        }
+    }
+
+    private void setStocklevel(int stocklevel) {
+        if (stocklevel >= 0) {
+            this.stocklevel = stocklevel;
+        } else {
+            throw new IllegalArgumentException("Enter a valid value");
+        }
+
+    }
+
+    public void setProductstatus(ProductStatus productstatus) {
+        if (productstatus == null) {
+            throw new IllegalArgumentException("Please enter a valid value");
+        } else if (this.productstatus == ProductStatus.DISCONTINUED) {
+            throw new IllegalArgumentException("Status updates cannot be performed on sales have ended products!");
+        } else {
+            this.productstatus = productstatus;
+        }
+
+    }
+
+    public void setProductname(String productname) {
+        if (productname == null || productname.isBlank()) {
+            throw new IllegalArgumentException("Please enter a valid value");
+
+        } else {
+            this.productname = productname;
+        }
+    }
+
+    public String getBarcodenumber() {
+        return barcodenumber;
+    }
+
+    public double getCostprice() {
+        return costprice;
+    }
+
+    public double getSaleprice() {
+        return saleprice;
+    }
+
+    public int getStocklevel() {
+        return stocklevel;
+    }
+
+    public ProductStatus getProductstatus() {
+        return productstatus;
+    }
+
+    public String getProductname() {
+        return productname;
+    }
+
+}
