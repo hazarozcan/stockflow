@@ -14,6 +14,7 @@ import jakarta.validation.Valid;
 
 @RestController
 public class ProductController {
+   
     private final ProductService productService;
 
     public ProductController(ProductService productService) {
@@ -21,6 +22,8 @@ public class ProductController {
 
     }
 
+    /* İstemciden sunucuya gelen işlemleri karşılar.
+    Karşılanan ürünü sisteme kaydeder. */
     @PostMapping("/products")
     public ResponseEntity<Void> createProduct(@Valid @RequestBody ProductCreateRequest productcreatrequest) {
 
@@ -36,6 +39,8 @@ public class ProductController {
         return ResponseEntity.created(location).build();              
     }
 
+    /* Sistemde kayıtlı olan tüm ürünleri 
+    istemciye uygun formata dönüştürerek gönderir. */
     @GetMapping("/products")
     public Collection<ProductResponse> getAllProducts() {
 
@@ -47,6 +52,8 @@ public class ProductController {
         return productResponses;
     }
 
+    /*İstemciye gönderilecek Product nesnesini
+    istemciye gönderilmeye uygun bir ProductResponse nesnesine dönüştürmek*/
     private ProductResponse toResponse(Product product) {
 
         ProductResponse productResponse = new ProductResponse(product.getProductname(), product.getBarcodenumber(),

@@ -1,5 +1,7 @@
 package stockflow;
 
+/* İmmutable bir yapı olarak, Data Transfer işleminde 
+sunucu cevaplarını güvenli formatta göstermek için kullanıyoruz */
 public record ProductResponse(
     String productName,
     String barcode,

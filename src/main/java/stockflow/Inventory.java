@@ -1,6 +1,9 @@
 package stockflow;
 
 import org.springframework.stereotype.Repository;
+
+import stockflow.Exception.DuplicateProductException;
+
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.ArrayList;

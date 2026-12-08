@@ -1,4 +1,4 @@
-package stockflow;
+package stockflow.Exception;
 
 public class DuplicateProductException extends RuntimeException {
 
