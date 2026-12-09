@@ -37,7 +37,7 @@ public class ProductService {
     }
 
     /* Barkod ile ürün bulma işlemi gerçekleştirir.
-    Ürün hali hazırda mevcutsa hata fırlatır. */
+    Ürün mevcut değilse hata fırlatır. */
     public Product getProductByBarcode(String barcode){
            
         Product product = productRepository.findByBarcodenumber(barcode)
@@ -52,7 +52,14 @@ public class ProductService {
         Product product = getProductByBarcode(barcode);
         product.increaseStock(amount);
         productRepository.save(product);
+
+    }
+
+    public void decreaseStock(String barcode, int amount){
         
+        Product product = getProductByBarcode(barcode);
+        product.decreaseStock(amount);
+        productRepository.save(product);
     }
 
     
