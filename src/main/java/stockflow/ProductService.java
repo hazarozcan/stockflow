@@ -30,9 +30,11 @@ public class ProductService {
         productRepository.save(product);
         
     }
-
+    /*Spring Data JPA ' nın hazır olarak sunduğu "findAll()" 
+    metodu ile VT'dan tüm ürünleri Collection'a kaydediyor ve döndürüyoruz.  */
     public Collection<Product> getAllProducts(){
-        return inventory.getAllProducts();
+        
+        return productRepository.findAll();
     }
 
     public Product getProductByBarcode(String barcode){
