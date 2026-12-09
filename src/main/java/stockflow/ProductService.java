@@ -18,6 +18,8 @@ public class ProductService {
         this.inventory = inventory;
     }
     
+    /* Ürünümüzü methoda gönderilen barkod ile mevcudiyet sorgusu yapıyoruz.
+    Eğer ürün VT'de mevcut değilse VT'a ekleme işlemi yapıyoruz. */
     public void addProduct(Product product){
         
         Optional<Product> optionalProduct = productRepository.findByBarcodenumber(product.getBarcodenumber());
