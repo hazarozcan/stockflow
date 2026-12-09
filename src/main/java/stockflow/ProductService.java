@@ -11,11 +11,10 @@ import stockflow.exception.*;
 public class ProductService {
     
     private final ProductRepository productRepository;
-    private final Inventory inventory;
 
-    public ProductService(Inventory inventory,ProductRepository productRepository) {
+    public ProductService(ProductRepository productRepository) {
         this.productRepository = productRepository;
-        this.inventory = inventory;
+        
     }
     
     /* Ürünümüzü methoda gönderilen barkod ile mevcudiyet sorgusu yapıyoruz.
@@ -30,8 +29,8 @@ public class ProductService {
         productRepository.save(product);
         
     }
-    /*Spring Data JPA ' nın hazır olarak sunduğu "findAll()" 
-    metodu ile VT'dan tüm ürünleri Collection'a kaydediyor ve döndürüyoruz.  */
+    /* Spring Data JPA ' nın hazır olarak sunduğu "findAll()" 
+    metodu ile VT'dan dönen listeyi doğrudan geri döndürüyoruz. */
     public Collection<Product> getAllProducts(){
         
         return productRepository.findAll();
