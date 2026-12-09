@@ -36,13 +36,23 @@ public class ProductService {
         return productRepository.findAll();
     }
 
+    /* Barkod ile ürün bulma işlemi gerçekleştirir.
+    Ürün hali hazırda mevcutsa hata fırlatır. */
     public Product getProductByBarcode(String barcode){
            
-
         Product product = productRepository.findByBarcodenumber(barcode)
         .orElseThrow(() -> new ProductNotFoundException(barcode));
        
         return product;
+    }
+
+    /* Barkodu verilen elemanın stok arttırma işlemini yapıyoruz */
+    public void increaseStock(String barcode,int amount){
+      
+        Product product = getProductByBarcode(barcode);
+        product.increaseStock(amount);
+        productRepository.save(product);
+        
     }
 
     
