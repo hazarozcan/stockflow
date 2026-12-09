@@ -76,6 +76,13 @@ public class ProductService {
         return false;
     }
 
+    public void discontinueProduct(String barcode){
+
+        Product product = getProductByBarcode(barcode);
+        product.setProductstatus(ProductStatus.DISCONTINUED);
+        productRepository.save(product);
+
+    }
     
 
 }
