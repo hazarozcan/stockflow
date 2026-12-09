@@ -1,4 +1,4 @@
-package stockflow.Exception;
+package stockflow.exception;
 
 public class ProductNotFoundException extends RuntimeException{
    

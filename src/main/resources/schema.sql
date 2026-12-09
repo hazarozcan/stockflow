@@ -5,4 +5,5 @@ CREATE TABLE IF NOT EXISTS products (
     product_name VARCHAR(100) NOT NULL,
     stock_level INTEGER NOT NULL,
     product_status VARCHAR(20) NOT NULL,
-    cost_price DEa
+    cost_price DECIMAL(12,2) NOT NULL,
+); 

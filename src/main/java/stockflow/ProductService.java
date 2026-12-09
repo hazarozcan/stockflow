@@ -1,10 +1,11 @@
 package stockflow;
 
 import java.util.Collection;
+import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
-import stockflow.Exception.ProductNotFoundException;
+import stockflow.exception.*;
 
 @Service 
 public class ProductService {
@@ -18,7 +19,14 @@ public class ProductService {
     }
     
     public void addProduct(Product product){
-        inventory.addProduct(product);
+        
+        Optional<Product> optionalProduct = productRepository.findByBarcodenumber(product.getBarcodenumber());
+        if (optionalProduct.isPresent()) {
+            throw new DuplicateProductException(product.getBarcodenumber());
+
+        }
+        productRepository.save(product);
+        
     }
 
     public Collection<Product> getAllProducts(){

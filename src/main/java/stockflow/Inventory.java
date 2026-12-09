@@ -2,7 +2,7 @@ package stockflow;
 
 import org.springframework.stereotype.Repository;
 
-import stockflow.Exception.DuplicateProductException;
+import stockflow.exception.*;
 
 import java.util.Collection;
 import java.util.HashMap;
@@ -13,15 +13,16 @@ public class Inventory {
 
     private HashMap<String, Product> productCatalog = new HashMap<>();
 
-    public void addProduct(Product product) {
 
-        if (product == null) {
+    public void addProduct(Product product) {
+      
+         if (product == null) {
             throw new IllegalArgumentException("Enter a valid value!");
         } else if (productCatalog.containsKey(product.getBarcodenumber())) {
             throw new DuplicateProductException(product.getBarcodenumber());
         } 
         
-        productCatalog.put(product.getBarcodenumber(), product);
+        productCatalog.put(product.getBarcodenumber(), product); 
         
     }
 
