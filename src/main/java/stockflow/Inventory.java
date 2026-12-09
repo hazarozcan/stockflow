@@ -21,9 +21,7 @@ public class Inventory {
         } else if (productCatalog.containsKey(product.getBarcodenumber())) {
             throw new DuplicateProductException(product.getBarcodenumber());
         } 
-        
         productCatalog.put(product.getBarcodenumber(), product); 
-        
     }
 
     public Product getProductByBarcode(String barcode) {
