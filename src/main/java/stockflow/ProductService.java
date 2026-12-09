@@ -36,7 +36,7 @@ public class ProductService {
         return productRepository.findAll();
     }
 
-    /* Barkod ile ürün bulma işlemi gerçekleştirir.
+    /* Veri Tabanından Barkod ile ürün bulma işlemi gerçekleştirir.
     Ürün mevcut değilse hata fırlatır. */
     public Product getProductByBarcode(String barcode){
            
@@ -62,6 +62,20 @@ public class ProductService {
         productRepository.save(product);
     }
 
+    /* Data base'den ürün stok sorgusu */
+    public boolean hasEnoughStock(String barcode,int quantity){
+        
+        if (quantity < 0 ) {
+            throw new IllegalArgumentException("Quantity must be greater than 0");    
+        }
+        Product product = getProductByBarcode(barcode);
+        
+        if (product.getStocklevel() >= quantity) {
+            return true;
+        }
+        return false;
+    }
+
     
-    
+
 }
