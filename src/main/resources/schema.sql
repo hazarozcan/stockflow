@@ -6,5 +6,5 @@ CREATE TABLE IF NOT EXISTS products (
     stock_level INTEGER NOT NULL,
     product_status VARCHAR(20) NOT NULL,
     cost_price DECIMAL(12,2) NOT NULL,
-    sale_price VARCHAR(12,2) NOT NULL,
+    sale_price DECIMAL(12,2) NOT NULL
 );
