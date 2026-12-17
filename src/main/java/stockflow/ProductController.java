@@ -7,7 +7,6 @@ import java.util.Collection;
 
 
 import org.springframework.http.ResponseEntity;
-import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -81,4 +80,13 @@ public class ProductController {
             productService.increaseStock(barcode, request.amount());
             return ResponseEntity.noContent().build();
     } 
+    @PatchMapping ("/products/{barcode}/stock/decrease")
+    public ResponseEntity<Void> decreaseStock(
+        @PathVariable String barcode,
+        @RequestBody @Valid StockUpdateRequest request){
+            
+            productService.decreaseStock(barcode, request.amount());
+            return ResponseEntity.noContent().build(); 
+
+    }
 }
