@@ -7,4 +7,4 @@ CREATE TABLE IF NOT EXISTS products (
     product_status VARCHAR(20) NOT NULL,
     cost_price DECIMAL(12,2) NOT NULL,
     sale_price DECIMAL(12,2) NOT NULL
-);
+); 

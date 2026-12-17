@@ -76,6 +76,7 @@ public class ProductService {
         return false;
     }
 
+    /* Ürünü inaktif hale getirir. */
     public void discontinueProduct(String barcode){
 
         Product product = getProductByBarcode(barcode);
@@ -83,6 +84,6 @@ public class ProductService {
         productRepository.save(product);
 
     }
-    
+     
 
 }
