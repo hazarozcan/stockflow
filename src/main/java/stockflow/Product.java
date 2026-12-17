@@ -68,7 +68,7 @@ public class Product {
             throw new IllegalArgumentException("Please Enter a valid value");
         }
         else {
-            throw new IllegalArgumentException("Insufficient stock");
+            throw new InsufficientStockException(this.stocklevel, amount);
         }
     }
 
