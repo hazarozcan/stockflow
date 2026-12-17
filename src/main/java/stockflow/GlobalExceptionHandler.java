@@ -46,6 +46,12 @@ public class GlobalExceptionHandler {
         return errors;
     }
 
+    @ExceptionHandler (InsufficientStockException.class)
+    @ResponseStatus (HttpStatus.CONFLICT)
+    public String handleInsufficientStock(InsufficientStockException exception){  
+        
+        return exception.getMessage();
+    }  
 
 
 
