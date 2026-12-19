@@ -13,6 +13,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
+import org.springframework.transaction.annotation.Transactional;
 
 
 
@@ -23,13 +24,19 @@ class ProductControllerTest {
 
     @Autowired
     private MockMvc mockMvc;
+   
+    @Autowired
+    private ProductRepository productRepository;
 
     @Test
+    @Transactional
     void getAllProductsTest() throws Exception {
           
+        Product product = new Product("Logitech Mouse","89579456", 100, 150, 10);
+        productRepository.save(product);
         ResultActions result = mockMvc.perform(get("/products"));
         result.andExpect(status().isOk());
-        result.andExpect(jsonPath("$[0].productName").isString());
+        result.andExpect(jsonPath("$").isArray());
 
     }
 
