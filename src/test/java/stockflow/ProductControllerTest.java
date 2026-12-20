@@ -39,4 +39,19 @@ class ProductControllerTest {
         result.andExpect(jsonPath("$[0].stockLevel").value(10));
     }
 
+    @Test
+    @Transactional
+    void getProductByBarcodeTest() throws Exception {
+
+        Product product = new Product ("Logitech Mouse","89579456",100,150,10 );
+        productRepository.save(product);
+        ResultActions result = mockMvc.perform(get("/product/89579456"));
+
+        result.andExpect(jsonPath("$").isArray());
+        result.andExpect(jsonPath("$[0].productName").value("Logitech Mouse"));
+        result.andExpect(jsonPath("$[0].barcode").value("89579456"));
+        result.andExpect(jsonPath("$[0].stockLevel").value(10));
+
+    }
+
 }
