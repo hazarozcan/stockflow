@@ -26,7 +26,8 @@ public class ProductController {
     }
 
     /* İstemciden sunucuya gelen işlemleri karşılar.
-    Karşılanan ürünü sisteme kaydeder. */
+    Karşılanan ürünü sisteme kaydeder.
+    İstemciye ürünün hangi aderesten sorgulanabileceğini bildirir.*/
     @PostMapping("/products")
     public ResponseEntity<Void> createProduct(@Valid @RequestBody ProductCreateRequest productcreatrequest) {
 

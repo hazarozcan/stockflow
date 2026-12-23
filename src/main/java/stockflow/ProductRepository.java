@@ -17,6 +17,4 @@ public interface ProductRepository extends JpaRepository<Product,Long> {
     Hibernate de @Column(name = "barcode") eşlemesini kullanır.*/
     Optional<Product> findByBarcodenumber(String barcodenumber);
 
-    
-    
 }

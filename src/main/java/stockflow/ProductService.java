@@ -23,8 +23,8 @@ public class ProductService {
         
         Optional<Product> optionalProduct = productRepository.findByBarcodenumber(product.getBarcodenumber());
         if (optionalProduct.isPresent()) {
+            
             throw new DuplicateProductException(product.getBarcodenumber());
-
         }
         productRepository.save(product);
         
