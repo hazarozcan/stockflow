@@ -53,6 +53,14 @@ class ProductControllerTest {
         result.andExpect(jsonPath("$.stockLevel").value(product.getStocklevel()));
     }
 
+    @Test    
+    void getProductByBarcodeNotFoundTest() throws Exception{
+       
+        ResultActions result = mockMvc.perform(get("/products/{barcode}","9999999"));
+        result.andExpect(status().isNotFound());
+
+    }
+
 
 }
 
