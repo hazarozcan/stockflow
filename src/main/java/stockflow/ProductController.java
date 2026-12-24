@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RestController;
 import jakarta.validation.Valid;
 
@@ -73,6 +74,7 @@ public class ProductController {
 
         return ResponseEntity.ok(toResponse(product));
     }
+
     @PatchMapping("/products/{barcode}/stock/increase")
     public ResponseEntity<Void> increaseStock(
         @PathVariable String barcode,
@@ -81,6 +83,7 @@ public class ProductController {
             productService.increaseStock(barcode, request.amount());
             return ResponseEntity.noContent().build();
     } 
+
     @PatchMapping ("/products/{barcode}/stock/decrease")
     public ResponseEntity<Void> decreaseStock(
         @PathVariable String barcode,
@@ -90,4 +93,17 @@ public class ProductController {
             return ResponseEntity.noContent().build(); 
 
     }
+    
+    /* Ürün kalemi güncelleme işlemini tamamlar. */
+    @PutMapping("/products/{barcode}/details")
+    public ResponseEntity<Void> updateProduct(
+        @PathVariable String barcode,
+        @RequestBody @Valid ProductUpdateRequest productUpdateRequest){
+           
+            productService.updateProductDetails(barcode, productUpdateRequest.productName(),productUpdateRequest.costprice(), productUpdateRequest.saleprice());
+            return ResponseEntity.noContent().build();
+        }
+    
+
+    
 }

@@ -84,6 +84,17 @@ public class ProductService {
         productRepository.save(product);
 
     }
+
+    public void updateProductDetails(String barcode,String productName,double costprice, double saleprice){
+
+        Product product = getProductByBarcode(barcode);
+
+        product.setProductname(productName);
+        product.setCostprice(costprice);
+        product.setSaleprice(saleprice);
+
+        productRepository.save(product);  
+    }
      
 
 }

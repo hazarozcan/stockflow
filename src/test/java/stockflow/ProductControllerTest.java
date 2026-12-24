@@ -14,6 +14,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -199,9 +200,78 @@ class ProductControllerTest {
         assertEquals(10, product.getStocklevel());
 
     }
+   
+    @Test
+    @Transactional
+    void updateProductDetailsTest() throws Exception{
+        Product product = new Product("Logitech Mouse", "89579456", 100, 150, 10);
+        productRepository.save(product);
+        
+        String json ="""
+        {
+          "productName" : "Logitech MouseV2",
+          "costprice" : 90,
+          "saleprice" : 120
+        }
+        """;
+        ResultActions result = mockMvc.perform(put("/products/{barcode}/details", product.getBarcodenumber()).content(json).contentType(MediaType.APPLICATION_JSON));
+        result.andExpect(status().isNoContent());
+        Optional<Product> opt = productRepository.findByBarcodenumber(product.getBarcodenumber());
+        product = opt.orElseThrow();
+        
+        
+        assertEquals("89579456",product.getBarcodenumber());
+        assertEquals("Logitech MouseV2",product.getProductname());
+        assertEquals(90,product.getCostprice());
+        assertEquals(120,product.getSaleprice());
+        assertEquals(10,product.getStocklevel());
+        assertEquals(ProductStatus.ACTIVE,product.getProductstatus());
+      
+    }
 
+    @Test
+    @Transactional
+    void updateProductWithInvalidPriceTest() throws Exception{
+        Product product = new Product("Logitech Mouse", "89579456", 100, 150, 10);
+        productRepository.save(product);
+        
+        String json ="""
+        {
+          "productName" : "Logitech MouseV2",
+          "costprice" : 90,
+          "saleprice" : -120
+        }
+        """;
+        ResultActions result = mockMvc.perform(put("/products/{barcode}/details", product.getBarcodenumber()).content(json).contentType(MediaType.APPLICATION_JSON));
+        result.andExpect(status().isBadRequest());
+        Optional<Product> opt = productRepository.findByBarcodenumber(product.getBarcodenumber());
+        product = opt.orElseThrow();
+        result.andExpect(jsonPath("$.saleprice").isString()); 
+        assertEquals("Logitech Mouse", product.getProductname()); 
+        assertEquals(100, product.getCostprice());
+        assertEquals(150, product.getSaleprice());      
+    }
 
+    @Test
+    @Transactional
+    void updateProductNotFound() throws Exception{
 
+        String json ="""
+        {
+          "productName" : "Logitech MouseV2",
+          "costprice" : 90,
+          "saleprice" : 120
+        }
+        """;
+        ResultActions result = mockMvc.perform(put("/products/{barcode}/details", "99999999").content(json).contentType(MediaType.APPLICATION_JSON));
+        result.andExpect(status().isNotFound());
 
-
+    }
+        
 }
+
+
+
+
+
+
