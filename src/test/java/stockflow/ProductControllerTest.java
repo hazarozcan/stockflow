@@ -254,7 +254,7 @@ class ProductControllerTest {
 
     @Test
     @Transactional
-    void updateProductNotFound() throws Exception{
+    void updateProductNotFoundTest() throws Exception{
 
         String json ="""
         {
@@ -268,10 +268,49 @@ class ProductControllerTest {
 
     }
         
+    @Test
+    @Transactional
+    void updateProductStatusTest() throws Exception{
+        Product product = new Product("Logitech Mouse", "89579456", 100, 150, 10);
+        productRepository.save(product);
+        
+        String json ="""
+        {
+          "status" : "INACTIVE"
+        }
+        """;
+        ResultActions result = mockMvc.perform(patch("/products/{barcode}/status", product.getBarcodenumber()).content(json).contentType(MediaType.APPLICATION_JSON));
+        result.andExpect(status().isNoContent());
+        Optional<Product> opt = productRepository.findByBarcodenumber(product.getBarcodenumber());
+        product = opt.orElseThrow();
+        assertEquals(ProductStatus.INACTIVE, product.getProductstatus()); 
+        assertEquals(10, product.getStocklevel());
+            
+    }
+
+    @Test
+    @Transactional
+    void updateDiscontinuedProductStatusTest() throws Exception{
+        
+        Product product = new Product("Logitech Mouse", "89579456", 100, 150, 10);
+        product.setProductstatus(ProductStatus.DISCONTINUED);
+        productRepository.save(product);
+        
+        String json ="""
+        {
+          "status" : "ACTIVE"
+        }
+        """;
+        ResultActions result = mockMvc.perform(patch("/products/{barcode}/status", product.getBarcodenumber()).content(json).contentType(MediaType.APPLICATION_JSON));
+        result.andExpect(status().isConflict());
+        Optional<Product> opt = productRepository.findByBarcodenumber(product.getBarcodenumber());
+        product = opt.orElseThrow();
+        assertEquals(ProductStatus.DISCONTINUED,product.getProductstatus()); 
+    
+    }
+
+
+
+
+
 }
-
-
-
-
-
-

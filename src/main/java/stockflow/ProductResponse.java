@@ -5,7 +5,8 @@ sunucu cevaplarını güvenli formatta göstermek için kullanıyoruz */
 public record ProductResponse(
     String productName,
     String barcode,
-    int stockLevel
+    int stockLevel,
+    ProductStatus productStatus
 ) {} 
     
     

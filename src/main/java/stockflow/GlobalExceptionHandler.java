@@ -53,6 +53,14 @@ public class GlobalExceptionHandler {
         return exception.getMessage();
     }  
 
+    @ExceptionHandler(InvalidProductStatusTransitionException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public String handleInvalidProductStatusTransitionException(InvalidProductStatusTransitionException exception){
+        return exception.getMessage();
+
+    }
+
+
 
 
     

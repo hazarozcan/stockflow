@@ -9,6 +9,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import stockflow.exception.InsufficientStockException;
+import stockflow.exception.InvalidProductStatusTransitionException;
 
 @Entity
 @Table(name = "products")
@@ -119,7 +120,7 @@ public class Product {
         if (productstatus == null) {
             throw new IllegalArgumentException("Please enter a valid value");
         } else if (this.productstatus == ProductStatus.DISCONTINUED) {
-            throw new IllegalArgumentException("Status updates cannot be performed on sales have ended products!");
+            throw new InvalidProductStatusTransitionException(productstatus);
         } else {
             this.productstatus = productstatus;
         }

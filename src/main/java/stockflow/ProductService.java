@@ -95,6 +95,14 @@ public class ProductService {
 
         productRepository.save(product);  
     }
+
+    public void updateProductStatus(String barcode, ProductStatus status){
+        Product product = getProductByBarcode(barcode);
+        product.setProductstatus(status);
+        productRepository.save(product);
+
+
+    }
      
 
 }

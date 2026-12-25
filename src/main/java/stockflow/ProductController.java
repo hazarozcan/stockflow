@@ -61,8 +61,7 @@ public class ProductController {
     istemciye gönderilmeye uygun bir ProductResponse nesnesine dönüştürmek*/
     private ProductResponse toResponse(Product product) {
 
-        ProductResponse productResponse = new ProductResponse(product.getProductname(), product.getBarcodenumber(),
-                product.getStocklevel());
+        ProductResponse productResponse = new ProductResponse(product.getProductname(), product.getBarcodenumber(),product.getStocklevel(),product.getProductstatus());
         return productResponse;
 
     }
@@ -102,7 +101,21 @@ public class ProductController {
            
             productService.updateProductDetails(barcode, productUpdateRequest.productName(),productUpdateRequest.costprice(), productUpdateRequest.saleprice());
             return ResponseEntity.noContent().build();
-        }
+    }
+
+    @PatchMapping("/products/{barcode}/status")
+    public ResponseEntity<Void> updateStatus(
+        @PathVariable String barcode,
+        @RequestBody @Valid ProductStatusUpdateRequest productStatusUpdateRequest){
+        
+            productService.updateProductStatus(barcode,productStatusUpdateRequest.status());
+            return ResponseEntity.noContent().build();
+
+
+    }
+
+    
+
     
 
     
