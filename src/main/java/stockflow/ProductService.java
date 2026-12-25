@@ -85,15 +85,6 @@ public class ProductService {
         return false;
     }
 
-    /* Ürünü inaktif hale getirir. */
-    public void discontinueProduct(String barcode) {
-
-        Product product = getProductByBarcode(barcode);
-        product.setProductstatus(ProductStatus.DISCONTINUED);
-        productRepository.save(product);
-
-    }
-
     @Transactional
     public void updateProductDetails(String barcode, String productName, double costprice, double saleprice) {
 

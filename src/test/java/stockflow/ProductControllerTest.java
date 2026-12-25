@@ -312,6 +312,7 @@ class ProductControllerTest {
         result.andExpect(status().isConflict());
         Optional<Product> opt = productRepository.findByBarcodenumber(product.getBarcodenumber());
         product = opt.orElseThrow();
+        assertEquals(ProductStatus.DISCONTINUED, product.getProductstatus());
 
     }
 
