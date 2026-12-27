@@ -3,6 +3,7 @@ package stockflow;
 import java.util.HashMap;
 import java.util.Map;
 
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -56,6 +57,14 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(InvalidProductStatusTransitionException.class)
     @ResponseStatus(HttpStatus.CONFLICT)
     public String handleInvalidProductStatusTransitionException(InvalidProductStatusTransitionException exception){
+        return exception.getMessage();
+
+    }
+
+    @ExceptionHandler (OptimisticLockingFailureException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public String OptimisticLockingFailureException(OptimisticLockingFailureException exception){
+
         return exception.getMessage();
 
     }
