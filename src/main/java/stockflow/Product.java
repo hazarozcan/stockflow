@@ -11,6 +11,7 @@ import jakarta.persistence.Table;
 import jakarta.persistence.Version;
 import stockflow.exception.InsufficientStockException;
 import stockflow.exception.InvalidProductStatusTransitionException;
+import stockflow.exception.StockLimitExceededException;
 
 @Entity
 @Table(name = "products")
@@ -58,11 +59,17 @@ public class Product {
     }
 
     public void increaseStock(int amount) {
-        if (amount > 0) {
-            this.stocklevel = this.stocklevel + amount;
-        } else {
-            throw new IllegalArgumentException("enter a valid value");
+       
+        if (amount <= 0) {
+            throw new IllegalArgumentException("Enter a valid value");
         }
+
+        if (amount > (Integer.MAX_VALUE -this.stocklevel)) {         
+            throw new StockLimitExceededException(this.stocklevel, amount);     
+        }
+        
+        this.stocklevel = this.stocklevel + amount;
+        
     }
 
     public void decreaseStock(int amount) {

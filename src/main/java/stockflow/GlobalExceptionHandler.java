@@ -56,17 +56,23 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(InvalidProductStatusTransitionException.class)
     @ResponseStatus(HttpStatus.CONFLICT)
-    public String handleInvalidProductStatusTransitionException(InvalidProductStatusTransitionException exception){
+    public String handleInvalidProductStatusTransition(InvalidProductStatusTransitionException exception){
         return exception.getMessage();
 
     }
 
     @ExceptionHandler (OptimisticLockingFailureException.class)
     @ResponseStatus(HttpStatus.CONFLICT)
-    public String OptimisticLockingFailureException(OptimisticLockingFailureException exception){
+    public String handleOptimisticLockingFailure(OptimisticLockingFailureException exception){
 
+        return "Product was modified by another operation. Please refresh and try again";
+
+    }
+
+    @ExceptionHandler(StockLimitExceededException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public String handleStockLimitExceeded(StockLimitExceededException exception){
         return exception.getMessage();
-
     }
 
 

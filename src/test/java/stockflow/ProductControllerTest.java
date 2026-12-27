@@ -10,7 +10,7 @@ import org.springframework.http.MediaType;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
@@ -20,6 +20,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import java.util.Optional;
+
+import javax.naming.spi.DirStateFactory.Result;
 
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
@@ -314,6 +316,48 @@ class ProductControllerTest {
         product = opt.orElseThrow();
         assertEquals(ProductStatus.DISCONTINUED, product.getProductstatus());
 
+    }
+
+    @Test
+    @Transactional
+    void boundaryValueTest() throws Exception {
+        Product product = new Product("Logitech Mouse", "89579456", 100, 150, (Integer.MAX_VALUE - 1));
+        productRepository.save(product);
+
+        String json = """
+                {
+                  "amount" : 1
+                }
+                """;
+        
+                ResultActions result = mockMvc.perform(patch("/products/{barcode}/stock/increase", product.getBarcodenumber())
+                .content(json).contentType(MediaType.APPLICATION_JSON));
+        result.andExpect(status().isNoContent());
+        Optional<Product>  endedProduct = productRepository.findByBarcodenumber(product.getBarcodenumber());    
+
+        product= endedProduct.orElseThrow();
+        assertEquals(Integer.MAX_VALUE, product.getStocklevel());
+    }
+
+    @Test
+    @Transactional
+    void stockLimitExceededTest() throws Exception {
+        Product product = new Product("Logitech Mouse", "89579456", 100, 150, Integer.MAX_VALUE);
+        productRepository.save(product);
+
+        String json = """
+                {
+                  "amount" : 1
+                }
+                """;
+        
+                ResultActions result = mockMvc.perform(patch("/products/{barcode}/stock/increase", product.getBarcodenumber())
+                .content(json).contentType(MediaType.APPLICATION_JSON));
+        result.andExpect(status().isConflict());
+        Optional<Product>  endedProduct = productRepository.findByBarcodenumber(product.getBarcodenumber());    
+
+        product= endedProduct.orElseThrow();
+        assertEquals(Integer.MAX_VALUE, product.getStocklevel());
     }
 
 }
