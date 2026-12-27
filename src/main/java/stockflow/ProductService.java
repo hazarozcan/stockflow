@@ -1,5 +1,6 @@
 package stockflow;
 
+import java.math.BigDecimal;
 import java.util.Collection;
 import java.util.Optional;
 
@@ -86,7 +87,7 @@ public class ProductService {
     }
 
     @Transactional
-    public void updateProductDetails(String barcode, String productName, double costprice, double saleprice) {
+    public void updateProductDetails(String barcode, String productName, BigDecimal costprice, BigDecimal saleprice) {
 
         Product product = getProductByBarcode(barcode);
 

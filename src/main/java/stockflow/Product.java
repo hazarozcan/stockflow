@@ -1,5 +1,7 @@
 package stockflow;
 
+import java.math.BigDecimal;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -31,10 +33,10 @@ public class Product {
     private String barcodenumber;
 
     @Column(name = "cost_price")
-    private double costprice;
+    private BigDecimal costprice;
 
     @Column(name = "sale_price")
-    private double saleprice;
+    private BigDecimal saleprice;
 
     @Column(name = "stock_level")
     private int stocklevel;
@@ -47,7 +49,7 @@ public class Product {
 
     }
 
-    public Product(String productname, String barcodenumber, double costprice, double saleprice, int stocklevel) {
+    public Product(String productname, String barcodenumber, BigDecimal costprice, BigDecimal saleprice, int stocklevel) {
 
         setProductname(productname);
         setBarcodenumber(barcodenumber);
@@ -100,8 +102,9 @@ public class Product {
         this.barcodenumber = barcodenumber;
     }
 
-    public void setCostprice(double costprice) {
-        if (costprice > 0) {
+    public void setCostprice(BigDecimal costprice) {
+       
+        if (costprice.compareTo(BigDecimal.ZERO) > 0) {
             this.costprice = costprice;
 
         } else {
@@ -109,8 +112,8 @@ public class Product {
         }
     }
 
-    public void setSaleprice(double saleprice) {
-        if (saleprice > 0) {
+    public void setSaleprice(BigDecimal saleprice) {
+        if (costprice.compareTo(BigDecimal.ZERO) > 0) {
             this.saleprice = saleprice;
 
         } else {
@@ -151,11 +154,11 @@ public class Product {
         return barcodenumber;
     }
 
-    public double getCostprice() {
+    public BigDecimal getCostprice() {
         return costprice;
     }
 
-    public double getSaleprice() {
+    public BigDecimal getSaleprice() {
         return saleprice;
     }
 
