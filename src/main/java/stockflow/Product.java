@@ -18,12 +18,12 @@ import stockflow.exception.StockLimitExceededException;
 @Entity
 @Table(name = "products")
 public class Product {
-    
+
     @Version
     private Long version;
-    
-    @Id 
-    @GeneratedValue(strategy = GenerationType.IDENTITY) 
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(name = "product_name")
@@ -41,15 +41,16 @@ public class Product {
     @Column(name = "stock_level")
     private int stocklevel;
 
-    @Enumerated (EnumType.STRING) 
+    @Enumerated(EnumType.STRING)
     @Column(name = "product_status")
     private ProductStatus productstatus;
 
-    protected Product(){
+    protected Product() {
 
     }
 
-    public Product(String productname, String barcodenumber, BigDecimal costprice, BigDecimal saleprice, int stocklevel) {
+    public Product(String productname, String barcodenumber, BigDecimal costprice, BigDecimal saleprice,
+            int stocklevel) {
 
         setProductname(productname);
         setBarcodenumber(barcodenumber);
@@ -61,28 +62,26 @@ public class Product {
     }
 
     public void increaseStock(int amount) {
-       
+
         if (amount <= 0) {
             throw new IllegalArgumentException("Enter a valid value");
         }
 
-        if (amount > (Integer.MAX_VALUE -this.stocklevel)) {         
-            throw new StockLimitExceededException(this.stocklevel, amount);     
+        if (amount > (Integer.MAX_VALUE - this.stocklevel)) {
+            throw new StockLimitExceededException(this.stocklevel, amount);
         }
-        
+
         this.stocklevel = this.stocklevel + amount;
-        
+
     }
 
     public void decreaseStock(int amount) {
 
         if (amount > 0 && this.stocklevel >= amount) {
             this.stocklevel = this.stocklevel - amount;
-        } 
-        else if (amount <= 0) {
+        } else if (amount <= 0) {
             throw new IllegalArgumentException("Please Enter a valid value");
-        }
-        else {
+        } else {
             throw new InsufficientStockException(this.stocklevel, amount);
         }
     }
@@ -103,7 +102,10 @@ public class Product {
     }
 
     public void setCostprice(BigDecimal costprice) {
-       
+        if (saleprice == null) {
+            throw new IllegalArgumentException();
+        }
+
         if (costprice.compareTo(BigDecimal.ZERO) > 0) {
             this.costprice = costprice;
 
@@ -113,7 +115,11 @@ public class Product {
     }
 
     public void setSaleprice(BigDecimal saleprice) {
-        if (costprice.compareTo(BigDecimal.ZERO) > 0) {
+
+        if (saleprice == null) {
+            throw new IllegalArgumentException();
+        }
+        if (saleprice.compareTo(BigDecimal.ZERO) > 0) {
             this.saleprice = saleprice;
 
         } else {
@@ -174,7 +180,7 @@ public class Product {
         return productname;
     }
 
-    public Long getId(){
+    public Long getId() {
         return id;
     }
 }
