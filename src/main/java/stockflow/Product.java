@@ -102,29 +102,14 @@ public class Product {
     }
 
     public void setCostprice(BigDecimal costprice) {
-        if (costprice == null) {
-            throw new IllegalArgumentException();
-        }
-
-        if (costprice.compareTo(BigDecimal.ZERO) > 0) {
-            this.costprice = costprice;
-
-        } else {
-            throw new IllegalArgumentException();
-        }
+       validatePrice(costprice);
+       this.costprice = costprice;
     }
 
     public void setSaleprice(BigDecimal saleprice) {
 
-        if (saleprice == null) {
-            throw new IllegalArgumentException();
-        }
-        if (saleprice.compareTo(BigDecimal.ZERO) > 0) {
-            this.saleprice = saleprice;
-
-        } else {
-            throw new IllegalArgumentException();
-        }
+        validatePrice(saleprice);
+        this.saleprice = saleprice;
     }
 
     private void setStocklevel(int stocklevel) {
@@ -183,4 +168,20 @@ public class Product {
     public Long getId() {
         return id;
     }
+
+    private void validatePrice(BigDecimal price) {
+
+        if (price == null || price.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("Price must be positive");
+        }
+
+        if (price.scale() > 2) {
+            throw new IllegalArgumentException("Price cannot exceed two decimal places");
+        }
+
+        if ((long) price.precision() - price.scale() > 10) {
+            throw new IllegalArgumentException("Price exceeds the maximum limit");
+        }
+    }
+
 }
