@@ -3,6 +3,7 @@ package stockflow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import java.math.BigDecimal;
 import java.util.Optional;
 
 import org.junit.jupiter.api.Test;
@@ -21,7 +22,7 @@ public class ProductOptimisticLockingTest {
     @Test
     public void optimisticLockingTest() {
         
-        Product product = new Product("Asus TUF-K3", "348957394", 150, 200, 10);
+        Product product = new Product("Asus TUF-K3", "348957394",  new BigDecimal("150.00"), new BigDecimal("200.00"), 10);
         productRepository.save(product);
         Long productId = product.getId();
 

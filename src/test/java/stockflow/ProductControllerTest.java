@@ -10,7 +10,7 @@ import org.springframework.http.MediaType;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
@@ -19,9 +19,10 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import java.math.BigDecimal;
 import java.util.Optional;
 
-import javax.naming.spi.DirStateFactory.Result;
+
 
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
@@ -46,7 +47,7 @@ class ProductControllerTest {
     @Transactional
     void getAllProductsTest() throws Exception {
 
-        Product product = new Product("Logitech Mouse", "89579456", 100, 150, 10);
+        Product product = new Product("Logitech Mouse", "89579456",  new BigDecimal("100.00"), new BigDecimal("150.00"),10);
         productRepository.save(product);
         ResultActions result = mockMvc.perform(get("/products"));
         result.andExpect(status().isOk());
@@ -60,7 +61,7 @@ class ProductControllerTest {
     @Transactional
     void getProductByBarcodeTest() throws Exception {
 
-        Product product = new Product("Logitech Mouse", "89579456", 100, 150, 10);
+        Product product = new Product("Logitech Mouse", "89579456",  new BigDecimal("100.00"), new BigDecimal("150.00"), 10);
         productRepository.save(product);
         ResultActions result = mockMvc.perform(get("/products/{barcode}", product.getBarcodenumber()));
 
@@ -124,7 +125,7 @@ class ProductControllerTest {
     @Test
     @Transactional
     void createDuplicateProductTest() throws Exception {
-        Product product = new Product("Logitech Mouse", "89579456", 100, 150, 10);
+        Product product = new Product("Logitech Mouse", "89579456",  new BigDecimal("100.00"), new BigDecimal("150.00"), 10);
         productRepository.save(product);
         String json = """
                 {
@@ -146,7 +147,7 @@ class ProductControllerTest {
     @Test
     @Transactional
     void increaseStockTest() throws Exception {
-        Product product = new Product("Logitech Mouse", "89579456", 100, 150, 10);
+        Product product = new Product("Logitech Mouse", "89579456",  new BigDecimal("100.00"), new BigDecimal("150.00"), 10);
         productRepository.save(product);
         String json = """
                 {
@@ -166,7 +167,7 @@ class ProductControllerTest {
     @Test
     @Transactional
     void decreaseStockTest() throws Exception {
-        Product product = new Product("Logitech Mouse", "89579456", 100, 150, 10);
+        Product product = new Product("Logitech Mouse", "89579456",  new BigDecimal("100.00"), new BigDecimal("150.00"), 10);
         productRepository.save(product);
         String json = """
                 {
@@ -188,7 +189,7 @@ class ProductControllerTest {
     @Transactional
     void increaseStockWithInvalidAmountTest(int amount) throws Exception {
 
-        Product product = new Product("Logitech Mouse", "89579456", 100, 150, 10);
+        Product product = new Product("Logitech Mouse", "89579456",  new BigDecimal("100.00"), new BigDecimal("150.00"), 10);
         productRepository.save(product);
         String json = """
                 {
@@ -209,7 +210,7 @@ class ProductControllerTest {
     @Test
     @Transactional
     void updateProductDetailsTest() throws Exception {
-        Product product = new Product("Logitech Mouse", "89579456", 100, 150, 10);
+        Product product = new Product("Logitech Mouse", "89579456",  new BigDecimal("100.00"), new BigDecimal("150.00"), 10);
         productRepository.save(product);
 
         String json = """
@@ -227,8 +228,8 @@ class ProductControllerTest {
 
         assertEquals("89579456", product.getBarcodenumber());
         assertEquals("Logitech MouseV2", product.getProductname());
-        assertEquals(90, product.getCostprice());
-        assertEquals(120, product.getSaleprice());
+        assertEquals(0,product.getCostprice().compareTo(new BigDecimal("90")));
+        assertEquals(0, product.getSaleprice().compareTo(new BigDecimal("120")));
         assertEquals(10, product.getStocklevel());
         assertEquals(ProductStatus.ACTIVE, product.getProductstatus());
 
@@ -237,7 +238,7 @@ class ProductControllerTest {
     @Test
     @Transactional
     void updateProductWithInvalidPriceTest() throws Exception {
-        Product product = new Product("Logitech Mouse", "89579456", 100, 150, 10);
+        Product product = new Product("Logitech Mouse", "89579456",  new BigDecimal("100.00"), new BigDecimal("150.00"), 10);
         productRepository.save(product);
 
         String json = """
@@ -254,8 +255,8 @@ class ProductControllerTest {
         product = opt.orElseThrow();
         result.andExpect(jsonPath("$.saleprice").isString());
         assertEquals("Logitech Mouse", product.getProductname());
-        assertEquals(100, product.getCostprice());
-        assertEquals(150, product.getSaleprice());
+        assertEquals(0, product.getCostprice().compareTo(new BigDecimal("100")));
+        assertEquals(0 , product.getSaleprice().compareTo(new BigDecimal("150")));
     }
 
     @Test
@@ -278,7 +279,7 @@ class ProductControllerTest {
     @Test
     @Transactional
     void updateProductStatusTest() throws Exception {
-        Product product = new Product("Logitech Mouse", "89579456", 100, 150, 10);
+        Product product = new Product("Logitech Mouse", "89579456",  new BigDecimal("100.00"), new BigDecimal("150.00"), 10);
         productRepository.save(product);
 
         String json = """
@@ -300,7 +301,7 @@ class ProductControllerTest {
     @Transactional
     void updateDiscontinuedProductStatusTest() throws Exception {
 
-        Product product = new Product("Logitech Mouse", "89579456", 100, 150, 10);
+        Product product = new Product("Logitech Mouse", "89579456",  new BigDecimal("100.00"), new BigDecimal("150.00"), 10);
         product.setProductstatus(ProductStatus.DISCONTINUED);
         productRepository.save(product);
 
@@ -321,7 +322,7 @@ class ProductControllerTest {
     @Test
     @Transactional
     void boundaryValueTest() throws Exception {
-        Product product = new Product("Logitech Mouse", "89579456", 100, 150, (Integer.MAX_VALUE - 1));
+        Product product = new Product("Logitech Mouse", "89579456",  new BigDecimal("100.00"), new BigDecimal("150.00"), (Integer.MAX_VALUE - 1));
         productRepository.save(product);
 
         String json = """
@@ -342,7 +343,7 @@ class ProductControllerTest {
     @Test
     @Transactional
     void stockLimitExceededTest() throws Exception {
-        Product product = new Product("Logitech Mouse", "89579456", 100, 150, Integer.MAX_VALUE);
+        Product product = new Product("Logitech Mouse", "89579456",  new BigDecimal("100.00"), new BigDecimal("150.00"), Integer.MAX_VALUE);
         productRepository.save(product);
 
         String json = """

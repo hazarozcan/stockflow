@@ -102,7 +102,7 @@ public class Product {
     }
 
     public void setCostprice(BigDecimal costprice) {
-        if (saleprice == null) {
+        if (costprice == null) {
             throw new IllegalArgumentException();
         }
 
