@@ -20,9 +20,12 @@ public class ProductOptimisticLockingTest {
 
     @Test
     public void optimisticLockingTest() {
-
+        
         Product product = new Product("Asus TUF-K3", "348957394", 150, 200, 10);
         productRepository.save(product);
+        Long productId = product.getId();
+
+        try{
 
         Optional<Product> firstProduct = productRepository.findByBarcodenumber(product.getBarcodenumber());
         Optional<Product> secondProduct = productRepository.findByBarcodenumber(product.getBarcodenumber());
@@ -35,14 +38,21 @@ public class ProductOptimisticLockingTest {
 
         assertThrows(
                 OptimisticLockingFailureException.class,
-                () -> productRepository.saveAndFlush(prd2)
-        );
+                () -> productRepository.saveAndFlush(prd2));
 
         Optional<Product> resultProduct = productRepository.findByBarcodenumber(product.getBarcodenumber());
         product = resultProduct.orElseThrow();
+        assertEquals(3,product.getStocklevel());
+        }
+        finally {
+            productRepository.deleteById(productId);
+        }
         
-        assertEquals(3 , product.getStocklevel());
+        
 
+        
+
+        
     }
 
 }
