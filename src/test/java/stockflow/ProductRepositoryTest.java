@@ -13,9 +13,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.test.context.ActiveProfiles;
 
-import stockflow.Product.Product;
-import stockflow.Product.ProductRepository;
-import stockflow.Product.exception.GlobalExceptionHandler;
+import stockflow.product.Product;
+import stockflow.product.ProductRepository;
+import stockflow.exception.GlobalExceptionHandler;
 
 @SpringBootTest
 @ActiveProfiles("test")

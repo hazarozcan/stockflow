@@ -7,7 +7,7 @@ import java.math.BigDecimal;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import stockflow.Product.Product;
+import stockflow.product.Product;
 
 import org.junit.jupiter.params.provider.NullSource;
 

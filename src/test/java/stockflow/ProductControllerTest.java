@@ -32,9 +32,9 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.transaction.annotation.Transactional;
 
-import stockflow.Product.Product;
-import stockflow.Product.ProductRepository;
-import stockflow.Product.ProductStatus;
+import stockflow.product.Product;
+import stockflow.product.ProductRepository;
+import stockflow.product.ProductStatus;
 
 @SpringBootTest
 @ActiveProfiles("test")

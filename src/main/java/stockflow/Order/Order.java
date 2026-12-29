@@ -1,9 +1,9 @@
 package stockflow.order;
 
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
 
-import org.hibernate.type.TrueFalseConverter;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -29,7 +29,7 @@ public class Order {
         //Yönetilen bir siparişin listesinden çıkarılan kalemin veritabanından da silinmesini sağlar.
         orphanRemoval = true
     )
-    List<OrderItem> orderItem;
+    List<OrderItem> orderItems = new ArrayList<>();
    
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
