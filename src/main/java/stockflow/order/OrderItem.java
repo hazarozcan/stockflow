@@ -22,17 +22,18 @@ public class OrderItem {
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "order_id" , nullable = false)
+    @JoinColumn(name = "order_id", nullable = false)
     private Order order;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "product_id" , nullable = false)
+    @JoinColumn(name = "product_id", nullable = false)
     private Product product;
 
+   
     private int quantity;
 
-    @Column (name = "unit_price", precision = 12, scale = 2 , nullable = false)
-    private BigDecimal unit_price;
+    @Column(name = "unit_price", precision = 12, scale = 2, nullable = false)
+    private BigDecimal unitPrice;
 
     protected OrderItem() {
 

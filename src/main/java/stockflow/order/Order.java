@@ -29,7 +29,7 @@ public class Order {
         //Yönetilen bir siparişin listesinden çıkarılan kalemin veritabanından da silinmesini sağlar.
         orphanRemoval = true
     )
-    List<OrderItem> orderItems = new ArrayList<>();
+    private List<OrderItem> orderItems = new ArrayList<>();
    
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
