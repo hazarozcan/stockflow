@@ -1,10 +1,10 @@
-package stockflow.Order;
+package stockflow.order;
  
 public enum OrderStatus{
 
     DRAFT,
     CONFIRMED,
-    CANCALLED,
+    CANCELLED,
     PREPARING,
     SHIPPED,
     DELIVERED

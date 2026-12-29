@@ -1,7 +1,7 @@
-package stockflow.Product.Dto;
+package stockflow.product.dto;
 
 import jakarta.validation.constraints.NotNull;
-import stockflow.Product.ProductStatus;
+import stockflow.product.ProductStatus;
 
 public record ProductStatusUpdateRequest(
    

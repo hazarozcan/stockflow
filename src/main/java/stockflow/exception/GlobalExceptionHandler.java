@@ -1,4 +1,4 @@
-package stockflow.Product.exception;
+package stockflow.exception;
 
 import java.sql.SQLException;
 import java.util.HashMap;

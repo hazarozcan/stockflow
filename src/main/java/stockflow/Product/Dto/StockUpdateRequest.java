@@ -1,4 +1,4 @@
-package stockflow.Product.Dto;
+package stockflow.product.dto;
 
 import jakarta.validation.constraints.Positive;
 

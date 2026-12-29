@@ -1,6 +1,6 @@
-package stockflow.Product.Dto;
+package stockflow.product.dto;
 
-import stockflow.Product.ProductStatus;
+import stockflow.product.ProductStatus;
 
 /* İmmutable bir yapı olarak, Data Transfer işleminde 
 sunucu cevaplarını güvenli formatta göstermek için kullanıyoruz */

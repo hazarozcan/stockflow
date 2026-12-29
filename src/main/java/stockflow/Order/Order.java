@@ -1,4 +1,4 @@
-package stockflow.Order;
+package stockflow.order;
 
 import java.time.Instant;
 

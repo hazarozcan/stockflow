@@ -1,6 +1,6 @@
-package stockflow.Product.exception;
+package stockflow.exception;
 
-import stockflow.Product.ProductStatus;
+import stockflow.product.ProductStatus;
 
 public class InvalidProductStatusTransitionException extends RuntimeException {
 

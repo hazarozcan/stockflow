@@ -1,4 +1,4 @@
-package stockflow.Product;
+package stockflow.product;
 
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;

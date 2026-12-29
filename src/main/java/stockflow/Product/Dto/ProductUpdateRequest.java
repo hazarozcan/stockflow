@@ -1,4 +1,4 @@
-package stockflow.Product.Dto;
+package stockflow.product.dto;
 
 import java.math.BigDecimal;
 
