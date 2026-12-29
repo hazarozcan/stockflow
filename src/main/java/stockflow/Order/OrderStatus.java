@@ -1,4 +1,4 @@
-package stockflow;
+package stockflow.Order;
  
 public enum OrderStatus{
 

@@ -1,4 +1,4 @@
-package stockflow;
+package stockflow.Product;
 
 public enum ProductStatus {
     ACTIVE,

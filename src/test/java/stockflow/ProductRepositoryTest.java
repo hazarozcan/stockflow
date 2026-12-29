@@ -13,6 +13,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.test.context.ActiveProfiles;
 
+import stockflow.Product.Product;
+import stockflow.Product.ProductRepository;
+import stockflow.Product.exception.GlobalExceptionHandler;
+
 @SpringBootTest
 @ActiveProfiles("test")
 public class ProductRepositoryTest {

@@ -1,4 +1,4 @@
-package stockflow;
+package stockflow.Product;
 
 import java.math.BigDecimal;
 
@@ -11,9 +11,9 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.persistence.Version;
-import stockflow.exception.InsufficientStockException;
-import stockflow.exception.InvalidProductStatusTransitionException;
-import stockflow.exception.StockLimitExceededException;
+import stockflow.Product.exception.InsufficientStockException;
+import stockflow.Product.exception.InvalidProductStatusTransitionException;
+import stockflow.Product.exception.StockLimitExceededException;
 
 @Entity
 @Table(name = "products")

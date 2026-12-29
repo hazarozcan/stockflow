@@ -12,6 +12,9 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.test.context.ActiveProfiles;
 
+import stockflow.Product.Product;
+import stockflow.Product.ProductRepository;
+
 @SpringBootTest
 @ActiveProfiles("test")
 public class ProductOptimisticLockingTest {

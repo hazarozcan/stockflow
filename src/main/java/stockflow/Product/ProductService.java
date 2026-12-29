@@ -1,4 +1,4 @@
-package stockflow;
+package stockflow.Product;
 
 import java.math.BigDecimal;
 import java.util.Collection;
@@ -7,7 +7,7 @@ import java.util.Optional;
 import org.springframework.stereotype.Service;
 
 import jakarta.transaction.Transactional;
-import stockflow.exception.*;
+import stockflow.Product.exception.*;
 
 @Service
 public class ProductService {

@@ -1,4 +1,4 @@
-package stockflow.exception;
+package stockflow.Product.exception;
 
 public class StockLimitExceededException extends RuntimeException {
 

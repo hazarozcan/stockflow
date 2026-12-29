@@ -1,4 +1,4 @@
-package stockflow;
+package stockflow.Order;
 
 import java.time.Instant;
 
@@ -23,7 +23,7 @@ public class Order {
     @Enumerated (EnumType.STRING)
     @Column (name = "order_status", nullable = false, length = 20)   
     private OrderStatus status;
-    
+
     @Column (name = "created_at", nullable = false , updatable = false)
     private Instant createdAt;
     

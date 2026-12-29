@@ -1,4 +1,4 @@
-package stockflow;
+package stockflow.Product;
 
 import org.springframework.web.bind.annotation.RequestBody;
 import java.net.URI;
@@ -14,6 +14,11 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RestController;
 import jakarta.validation.Valid;
+import stockflow.Product.Dto.ProductCreateRequest;
+import stockflow.Product.Dto.ProductResponse;
+import stockflow.Product.Dto.ProductStatusUpdateRequest;
+import stockflow.Product.Dto.ProductUpdateRequest;
+import stockflow.Product.Dto.StockUpdateRequest;
 
 
 @RestController
