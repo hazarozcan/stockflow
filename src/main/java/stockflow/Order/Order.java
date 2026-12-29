@@ -1,7 +1,11 @@
 package stockflow.order;
 
 import java.time.Instant;
+import java.util.List;
 
+import org.hibernate.type.TrueFalseConverter;
+
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -9,12 +13,23 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.persistence.Version;
 
 @Entity(name = "StockOrder")
 @Table(name = "orders")
 public class Order {
+
+    @OneToMany (
+        //Ilişkinin order değişkeni üzerinden yönetildiğini belirtir.(Java değişken adı)
+        mappedBy = "order",
+        //Sipariş üzerinden gerçekleştirilen JPA işlemlerinin sipariş kalemlerine de aktarılmasını sağlar.
+        cascade = CascadeType.ALL,
+        //Yönetilen bir siparişin listesinden çıkarılan kalemin veritabanından da silinmesini sağlar.
+        orphanRemoval = true
+    )
+    List<OrderItem> orderItem;
    
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
