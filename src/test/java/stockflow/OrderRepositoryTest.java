@@ -56,8 +56,8 @@ public class OrderRepositoryTest {
         assertEquals(1,order.getOrderItems().size());
         OrderItem item = order.getOrderItems().get(0);
         assertEquals(2,item.getQuantity());
-        assertEquals(product.getId(), item.getId());
-        assertEquals("150", item.getUnitPrice());
+        assertEquals(product.getId(), item.getProduct().getId());
+        assertEquals(new BigDecimal("150.00"), item.getUnitPrice());
         
     }
 
