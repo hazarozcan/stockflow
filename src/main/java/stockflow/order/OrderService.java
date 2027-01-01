@@ -11,13 +11,17 @@ import stockflow.order.dto.OrderItemResponse;
 import stockflow.order.dto.OrderResponse;
 import stockflow.product.Product;
 
+import stockflow.product.ProductService;
+
 @Service
 public class OrderService {
 
     private final OrderRepository orderRepository;
+    private final ProductService productService;
 
-    public OrderService(OrderRepository orderRepository) {
+    public OrderService(OrderRepository orderRepository, ProductService productService) {
         this.orderRepository = orderRepository;
+        this.productService = productService;
 
     }
 
@@ -61,6 +65,15 @@ public class OrderService {
                 order.getCreatedAt(),
                 List.copyOf(list));
         return orderResponse;
+    }
+
+    @Transactional
+    public void addProductToOrder(Long orderId, String barcode, int quantity) {
+
+        Order order = getOrderById(orderId);
+        Product product = productService.getProductByBarcode(barcode);
+        order.addItem(product, quantity);
+
     }
 
 }
