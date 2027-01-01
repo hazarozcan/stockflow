@@ -32,92 +32,115 @@ import stockflow.product.ProductRepository;
 @AutoConfigureMockMvc
 public class OrderControllerTest {
 
-    @Autowired
-    ProductRepository productRepository;
+        @Autowired
+        ProductRepository productRepository;
 
-    @Autowired
-    OrderRepository orderRepository;
+        @Autowired
+        OrderRepository orderRepository;
 
-    @PersistenceContext
-    private EntityManager entityManager;
+        @PersistenceContext
+        private EntityManager entityManager;
 
-    @Autowired
-    MockMvc mockMvc;
+        @Autowired
+        MockMvc mockMvc;
 
-    @Test
-    @Transactional
-    void createOrderAndAddItemTest() throws Exception {
+        @Test
+        @Transactional
+        void createOrderAndAddItemTest() throws Exception {
 
-        Product product = new Product(
-                "Apple Airpods Pro",
-                "123456789",
-                new BigDecimal("100"),
-                new BigDecimal("150"),
-                20);
+                Product product = new Product(
+                                "Apple Airpods Pro",
+                                "123456789",
+                                new BigDecimal("100"),
+                                new BigDecimal("150"),
+                                20);
 
-        productRepository.save(product);
-        ResultActions result = mockMvc.perform(post("/orders"));
-        result.andExpect(status().isCreated());
-        String location = result.andReturn().getResponse().getHeader("Location");
+                productRepository.save(product);
+                ResultActions result = mockMvc.perform(post("/orders"));
+                result.andExpect(status().isCreated());
+                String location = result.andReturn().getResponse().getHeader("Location");
 
-        String json = """
-                {
-                    "barcode" : "123456789",
-                    "quantity" : 2
-                }
-                """;
+                String json = """
+                                {
+                                    "barcode" : "123456789",
+                                    "quantity" : 2
+                                }
+                                """;
 
-        ResultActions result2 = mockMvc
-                .perform(post(location + "/items").contentType(MediaType.APPLICATION_JSON).content(json));
-        result2.andExpect(status().isNoContent());
+                ResultActions result2 = mockMvc
+                                .perform(post(location + "/items").contentType(MediaType.APPLICATION_JSON)
+                                                .content(json));
+                result2.andExpect(status().isNoContent());
 
-        ResultActions result3 = mockMvc.perform(get(location));
-        result3.andExpect(status().isOk());
-        result3.andExpect(jsonPath("$.orderItems[0].quantity").value(2));
-        result3.andExpect(jsonPath("$.orderItems[0].barcode").value("123456789"));
-        result3.andExpect(jsonPath("$.orderItems[0].unitPrice").value(150));
+                ResultActions result3 = mockMvc.perform(get(location));
+                result3.andExpect(status().isOk());
+                result3.andExpect(jsonPath("$.orderItems[0].quantity").value(2));
+                result3.andExpect(jsonPath("$.orderItems[0].barcode").value("123456789"));
+                result3.andExpect(jsonPath("$.orderItems[0].unitPrice").value(150));
 
-    }
+        }
 
-    @Test
-    @Transactional
-    void updateItemQuantityTest() throws Exception {
+        @Test
+        @Transactional
+        void updateItemQuantityTest() throws Exception {
 
-        Product product = new Product(
-                "Apple Airpods Pro",
-                "123456789",
-                new BigDecimal("100"),
-                new BigDecimal("150"),
-                20);
+                Product product = new Product(
+                                "Apple Airpods Pro",
+                                "123456789",
+                                new BigDecimal("100"),
+                                new BigDecimal("150"),
+                                20);
 
-        productRepository.save(product);
-        Order order = new Order();
-        order.addItem(product, 2);
-        orderRepository.saveAndFlush(order);
-        Long itemId = order.getOrderItems().get(0).getId();
-        String json = """
-                {
-                    "quantity" : 5
-                }
-                """;
+                productRepository.save(product);
+                Order order = new Order();
+                order.addItem(product, 2);
+                orderRepository.saveAndFlush(order);
+                Long itemId = order.getOrderItems().get(0).getId();
+                String json = """
+                                {
+                                    "quantity" : 5
+                                }
+                                """;
 
-        ResultActions result = mockMvc.perform(patch("/orders/{orderId}/items/{itemId}/quantity", order.getId(), itemId)
-                .contentType(MediaType.APPLICATION_JSON).content(json));
-        orderRepository.flush();
-        entityManager.clear();
-        result.andExpect(status().isNoContent());
+                ResultActions result = mockMvc
+                                .perform(patch("/orders/{orderId}/items/{itemId}/quantity", order.getId(), itemId)
+                                                .contentType(MediaType.APPLICATION_JSON).content(json));
+                orderRepository.flush();
+                entityManager.clear();
+                result.andExpect(status().isNoContent());
 
-        ResultActions getResult = mockMvc.perform(get("/orders/{orderId}", order.getId()));
-        getResult.andExpect(status().isOk());
+                ResultActions getResult = mockMvc.perform(get("/orders/{orderId}", order.getId()));
+                getResult.andExpect(status().isOk());
 
-        getResult.andExpect(jsonPath("$.orderItems.length()").value(1));
-        getResult.andExpect(jsonPath("$.orderItems[0].quantity").value(5));
-        getResult.andExpect(jsonPath("$.orderItems[0].id").value(itemId));
-        getResult.andExpect(jsonPath("$.orderItems[0].unitPrice").value(150));
+                getResult.andExpect(jsonPath("$.orderItems.length()").value(1));
+                getResult.andExpect(jsonPath("$.orderItems[0].quantity").value(5));
+                getResult.andExpect(jsonPath("$.orderItems[0].id").value(itemId));
+                getResult.andExpect(jsonPath("$.orderItems[0].unitPrice").value(150));
 
-        Product savedProduct = productRepository.findById(product.getId()).orElseThrow();
-        assertEquals(20, savedProduct.getStocklevel());
+                Product savedProduct = productRepository.findById(product.getId()).orElseThrow();
+                assertEquals(20, savedProduct.getStocklevel());
 
-    }
+        }
+
+        @Test
+        @Transactional
+        void updateItemQuantityNotFoundTest() throws Exception {
+
+                Order order = new Order();
+                orderRepository.save(order);
+
+                String json = """
+                                {
+                                        "quantity" : 5
+                                }
+                                """;
+
+                ResultActions result = mockMvc
+                                .perform(patch("/orders/{orderId}/items/{itemId}/quantity", order.getId(), 87)
+                                                .contentType(MediaType.APPLICATION_JSON).content(json));
+
+                result.andExpect(status().isNotFound());
+
+        }
 
 }

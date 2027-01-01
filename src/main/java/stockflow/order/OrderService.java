@@ -83,4 +83,14 @@ public class OrderService {
         order.updateItemQuantity(itemId, newQuantity);
     }
 
+    @Transactional
+    public void removeItemService( Long orderId,Long itemId) {
+        
+        Order order = getOrderById(orderId);
+         orderRepository.findById(orderId);
+        
+        order.removeItem(itemId);
+    }
+
+
 }

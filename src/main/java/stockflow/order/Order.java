@@ -69,9 +69,9 @@ public class Order {
         }
 
         for (OrderItem orderItem : orderItems) {
-           
+
             if (orderItem.getProduct().getId().equals(product.getId())) {
-                
+
                 if (quantity > Integer.MAX_VALUE - orderItem.getQuantity()) {
                     throw new IllegalArgumentException("Order item quantity exceeds the maximum limit");
                 }
@@ -81,6 +81,24 @@ public class Order {
         }
         OrderItem orderItem = new OrderItem(this, product, quantity);
         orderItems.add(orderItem);
+    }
+
+    public void removeItem(Long itemId) {
+
+        if (status != OrderStatus.DRAFT) {
+            throw new IllegalStateException("Only draft orders can be modified");
+        }
+        if (itemId == null) {
+            throw new IllegalArgumentException("Enter a valid value");
+        }
+
+        // **
+        boolean hasRemoved = orderItems.removeIf(orderItem -> itemId.equals(orderItem.getId()));
+
+        if (!(hasRemoved)) {
+            throw new OrderItemNotFoundException(itemId);
+        }
+
     }
 
     public void updateItemQuantity(Long itemId, int newQuantity) {
