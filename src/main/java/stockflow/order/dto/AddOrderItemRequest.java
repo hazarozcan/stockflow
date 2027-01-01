@@ -7,7 +7,7 @@ import jakarta.validation.constraints.Positive;
 
 public record AddOrderItemRequest(
 
-        @NotBlank @Pattern(regexp = "[0-9] +")
+        @NotBlank @Pattern(regexp = "[0-9]+")
         String barcode,
         
         @Positive int quantity

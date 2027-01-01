@@ -64,6 +64,22 @@ public class Order {
         orderItems.add(orderItem); 
 
     }
+    public void updateItemQuantity(Long itemId, int newQuantity){
+       
+        if (status != OrderStatus.DRAFT) {
+            throw new IllegalArgumentException("Order not available");
+        }
+
+        for (OrderItem orderItem : orderItems) {
+           
+            if (orderItem.getId() == itemId) {
+                
+                orderItem.changeQuantity(newQuantity);
+                
+            }
+            
+        }
+    }
 
     public List<OrderItem> getOrderItems() {
         return List.copyOf(orderItems);
