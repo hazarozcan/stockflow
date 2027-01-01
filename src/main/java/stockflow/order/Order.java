@@ -58,31 +58,22 @@ public class Order {
     // Sepete ürün ekleme işlemi yapar.
     // Ürün mevcutsa miktar arttırır () -> yeni ürün ile sipariş kalemi oluşturur.
     public void addItem(Product product, int quantity) {
-        if (product.getId() == null) {
 
+        if (product == null || product.getId() == null || quantity <= 0) {
             throw new IllegalArgumentException("You must enter a valid value");
-
         }
 
         if (status != OrderStatus.DRAFT) {
-
             throw new IllegalStateException("Only draft orders can be modified");
-        }
-        if (product == null || quantity <= 0) {
-
-            throw new IllegalArgumentException("You must enter a valid value");
         }
 
         for (OrderItem orderItem : orderItems) {
-
+           
             if (orderItem.getProduct().getId().equals(product.getId())) {
-
+                
                 if (quantity > Integer.MAX_VALUE - orderItem.getQuantity()) {
-
                     throw new IllegalArgumentException("Order item quantity exceeds the maximum limit");
-
                 }
-
                 orderItem.changeQuantity(orderItem.getQuantity() + quantity);
                 return;
             }

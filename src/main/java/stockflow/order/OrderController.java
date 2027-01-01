@@ -4,6 +4,7 @@ import java.net.URI;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -12,6 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 import jakarta.validation.Valid;
 import stockflow.order.dto.AddOrderItemRequest;
 import stockflow.order.dto.OrderResponse;
+import stockflow.order.dto.UpdateItemQuantityRequest;
 
 @RestController
 public class OrderController {
@@ -47,6 +49,14 @@ public class OrderController {
 
         return ResponseEntity.noContent().build();
 
+    }
+
+    @PatchMapping("/orders/{orderId}/items/{itemId}/quantity")
+    public ResponseEntity<Void> updateItemQuantityController(@PathVariable Long orderId  ,@PathVariable Long itemId,@Valid @RequestBody UpdateItemQuantityRequest updateItemQuantityRequest){
+
+        orderService.updateItemQuantity(orderId, itemId, updateItemQuantityRequest.quantity());
+        return ResponseEntity.noContent().build();
+        
     }
     
 

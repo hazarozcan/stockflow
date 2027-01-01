@@ -1,6 +1,8 @@
 package stockflow;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -16,7 +18,12 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
+import stockflow.order.Order;
+
+import stockflow.order.OrderRepository;
 import stockflow.product.Product;
 import stockflow.product.ProductRepository;
 
@@ -24,17 +31,23 @@ import stockflow.product.ProductRepository;
 @ActiveProfiles("test")
 @AutoConfigureMockMvc
 public class OrderControllerTest {
-    
+
     @Autowired
     ProductRepository productRepository;
-    
+
+    @Autowired
+    OrderRepository orderRepository;
+
+    @PersistenceContext
+    private EntityManager entityManager;
+
     @Autowired
     MockMvc mockMvc;
 
     @Test
     @Transactional
     void createOrderAndAddItemTest() throws Exception {
-       
+
         Product product = new Product(
                 "Apple Airpods Pro",
                 "123456789",
@@ -48,13 +61,14 @@ public class OrderControllerTest {
         String location = result.andReturn().getResponse().getHeader("Location");
 
         String json = """
-        {
-            "barcode" : "123456789",
-            "quantity" : 2
-        }
-        """;
+                {
+                    "barcode" : "123456789",
+                    "quantity" : 2
+                }
+                """;
 
-        ResultActions result2 = mockMvc.perform(post(location + "/items").contentType(MediaType.APPLICATION_JSON).content(json));
+        ResultActions result2 = mockMvc
+                .perform(post(location + "/items").contentType(MediaType.APPLICATION_JSON).content(json));
         result2.andExpect(status().isNoContent());
 
         ResultActions result3 = mockMvc.perform(get(location));
@@ -63,6 +77,46 @@ public class OrderControllerTest {
         result3.andExpect(jsonPath("$.orderItems[0].barcode").value("123456789"));
         result3.andExpect(jsonPath("$.orderItems[0].unitPrice").value(150));
 
+    }
+
+    @Test
+    @Transactional
+    void updateItemQuantityTest() throws Exception {
+
+        Product product = new Product(
+                "Apple Airpods Pro",
+                "123456789",
+                new BigDecimal("100"),
+                new BigDecimal("150"),
+                20);
+
+        productRepository.save(product);
+        Order order = new Order();
+        order.addItem(product, 2);
+        orderRepository.saveAndFlush(order);
+        Long itemId = order.getOrderItems().get(0).getId();
+        String json = """
+                {
+                    "quantity" : 5
+                }
+                """;
+
+        ResultActions result = mockMvc.perform(patch("/orders/{orderId}/items/{itemId}/quantity", order.getId(), itemId)
+                .contentType(MediaType.APPLICATION_JSON).content(json));
+        orderRepository.flush();
+        entityManager.clear();
+        result.andExpect(status().isNoContent());
+
+        ResultActions getResult = mockMvc.perform(get("/orders/{orderId}", order.getId()));
+        getResult.andExpect(status().isOk());
+
+        getResult.andExpect(jsonPath("$.orderItems.length()").value(1));
+        getResult.andExpect(jsonPath("$.orderItems[0].quantity").value(5));
+        getResult.andExpect(jsonPath("$.orderItems[0].id").value(itemId));
+        getResult.andExpect(jsonPath("$.orderItems[0].unitPrice").value(150));
+
+        Product savedProduct = productRepository.findById(product.getId()).orElseThrow();
+        assertEquals(20, savedProduct.getStocklevel());
 
     }
 

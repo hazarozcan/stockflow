@@ -76,4 +76,11 @@ public class OrderService {
 
     }
 
+    @Transactional
+    public void updateItemQuantity(Long orderId, Long itemId, int newQuantity) {
+
+        Order order = getOrderById(orderId);
+        order.updateItemQuantity(itemId, newQuantity);
+    }
+
 }
