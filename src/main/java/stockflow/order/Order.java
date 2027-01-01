@@ -70,14 +70,20 @@ public class Order {
 
         for (OrderItem orderItem : orderItems) {
 
-            if (orderItem.getProduct() == product) {
-                orderItem.changeQuantity(quantity);
+            if (orderItem.getProduct().getId().equals(product.getId())) {
+               
+                if (orderItem.getQuantity() + quantity >= Integer.MAX_VALUE) {
+                   
+                    throw new IllegalArgumentException("Order item quantity exceeds the maximum limit");
+                    
+                }
+
+                orderItem.changeQuantity(orderItem.getQuantity() + quantity);
                 return;
             }
         }
         OrderItem orderItem = new OrderItem(this, product, quantity);
         orderItems.add(orderItem);
-
     }
 
     public void updateItemQuantity(Long itemId, int newQuantity) {
@@ -85,16 +91,21 @@ public class Order {
         if (status != OrderStatus.DRAFT) {
             throw new IllegalArgumentException("Order not available");
         }
+        if (itemId == null) {
+            throw new IllegalArgumentException("id cannot be NULL");
+            
+        }
 
         for (OrderItem orderItem : orderItems) {
 
-            if (orderItem.getId() == itemId) {
+            if (orderItem.getId().equals(itemId)) {
 
                 orderItem.changeQuantity(newQuantity);
+                return;
 
             }
-
         }
+        throw new IllegalArgumentException("orderItem can not found!");
     }
 
     public List<OrderItem> getOrderItems() {
