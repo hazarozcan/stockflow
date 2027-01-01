@@ -55,9 +55,14 @@ public class Order {
 
     }
 
-    //Sepete ürün ekleme işlemi yapar.
-    //Ürün mevcutsa miktar arttırır () -> yeni ürün ile sipariş kalemi oluşturur.
+    // Sepete ürün ekleme işlemi yapar.
+    // Ürün mevcutsa miktar arttırır () -> yeni ürün ile sipariş kalemi oluşturur.
     public void addItem(Product product, int quantity) {
+        if (product.getId() == null) {
+
+            throw new IllegalArgumentException("You must enter a valid value");
+
+        }
 
         if (status != OrderStatus.DRAFT) {
 
@@ -71,11 +76,11 @@ public class Order {
         for (OrderItem orderItem : orderItems) {
 
             if (orderItem.getProduct().getId().equals(product.getId())) {
-               
-                if (orderItem.getQuantity() + quantity >= Integer.MAX_VALUE) {
-                   
+
+                if (quantity > Integer.MAX_VALUE - orderItem.getQuantity()) {
+
                     throw new IllegalArgumentException("Order item quantity exceeds the maximum limit");
-                    
+
                 }
 
                 orderItem.changeQuantity(orderItem.getQuantity() + quantity);
@@ -93,12 +98,12 @@ public class Order {
         }
         if (itemId == null) {
             throw new IllegalArgumentException("id cannot be NULL");
-            
+
         }
 
         for (OrderItem orderItem : orderItems) {
 
-            if (orderItem.getId().equals(itemId)) {
+            if (itemId.equals(orderItem.getId())) {
 
                 orderItem.changeQuantity(newQuantity);
                 return;
