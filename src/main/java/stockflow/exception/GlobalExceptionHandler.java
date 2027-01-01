@@ -95,5 +95,12 @@ public class GlobalExceptionHandler {
 
         return exception.getMessage();
     }
+    
+    @ExceptionHandler(OrderItemNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public String handleOrderItemNotFoundException(OrderItemNotFoundException exception){
+
+        return exception.getMessage();
+    }
 
 }

@@ -15,6 +15,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.persistence.Version;
+import stockflow.exception.OrderItemNotFoundException;
 import stockflow.product.Product;
 
 @Entity(name = "StockOrder")
@@ -101,7 +102,7 @@ public class Order {
 
             }
         }
-        throw new IllegalArgumentException("orderItem can not found!");
+        throw new OrderItemNotFoundException(itemId);
     }
 
     public List<OrderItem> getOrderItems() {
