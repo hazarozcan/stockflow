@@ -102,5 +102,12 @@ public class GlobalExceptionHandler {
 
         return exception.getMessage();
     }
+  
+    @ExceptionHandler(OrderNotModifiableException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public String handleOrderNotModifiableException(OrderNotModifiableException exception){
+     
+        return exception.getMessage();
+    }
 
 }

@@ -16,6 +16,7 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.persistence.Version;
 import stockflow.exception.OrderItemNotFoundException;
+import stockflow.exception.OrderNotModifiableException;
 import stockflow.product.Product;
 
 @Entity(name = "StockOrder")
@@ -64,9 +65,7 @@ public class Order {
             throw new IllegalArgumentException("You must enter a valid value");
         }
 
-        if (status != OrderStatus.DRAFT) {
-            throw new IllegalStateException("Only draft orders can be modified");
-        }
+        ensureDraft();
 
         for (OrderItem orderItem : orderItems) {
 
@@ -85,9 +84,7 @@ public class Order {
 
     public void removeItem(Long itemId) {
 
-        if (status != OrderStatus.DRAFT) {
-            throw new IllegalStateException("Only draft orders can be modified");
-        }
+        ensureDraft();
         if (itemId == null) {
             throw new IllegalArgumentException("Enter a valid value");
         }
@@ -103,9 +100,8 @@ public class Order {
 
     public void updateItemQuantity(Long itemId, int newQuantity) {
 
-        if (status != OrderStatus.DRAFT) {
-            throw new IllegalArgumentException("Order not available");
-        }
+        ensureDraft();
+
         if (itemId == null) {
             throw new IllegalArgumentException("id cannot be NULL");
 
@@ -137,6 +133,14 @@ public class Order {
 
     public Instant getCreatedAt() {
         return createdAt;
+    }
+
+    private void ensureDraft() {
+
+        if (this.getStatus() != OrderStatus.DRAFT) {
+            throw new OrderNotModifiableException(this.getStatus());
+        }
+
     }
 
 }
