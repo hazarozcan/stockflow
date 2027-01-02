@@ -110,4 +110,18 @@ public class GlobalExceptionHandler {
         return exception.getMessage();
     }
 
+    @ExceptionHandler(EmptyOrderException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public String handleEmptyOrderException(EmptyOrderException exception){
+     
+        return exception.getMessage();
+    }
+
+    @ExceptionHandler(ProductNotAvailableException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public String handleProductNotAvailableException(ProductNotAvailableException exception){
+     
+        return exception.getMessage();
+    }
+
 }

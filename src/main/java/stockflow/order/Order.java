@@ -15,6 +15,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.persistence.Version;
+import stockflow.exception.EmptyOrderException;
 import stockflow.exception.OrderItemNotFoundException;
 import stockflow.exception.OrderNotModifiableException;
 import stockflow.product.Product;
@@ -143,4 +144,15 @@ public class Order {
 
     }
 
+    void confirm(){
+       
+        ensureDraft();
+       
+        if (orderItems.isEmpty()) {
+             
+            throw new EmptyOrderException(); 
+        }
+        this.status = OrderStatus.CONFIRMED;
+
+    }
 }

@@ -7,11 +7,13 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import stockflow.exception.OrderNotFoundException;
+import stockflow.exception.ProductNotAvailableException;
 import stockflow.order.dto.OrderItemResponse;
 import stockflow.order.dto.OrderResponse;
 import stockflow.product.Product;
 
 import stockflow.product.ProductService;
+import stockflow.product.ProductStatus;
 
 @Service
 public class OrderService {
@@ -87,10 +89,24 @@ public class OrderService {
     public void removeItemService( Long orderId,Long itemId) {
         
         Order order = getOrderById(orderId);
-         orderRepository.findById(orderId);
         
         order.removeItem(itemId);
     }
 
+    @Transactional
+    public void confirmOrder(Long orderId){
+      
+        Order order = getOrderById(orderId);
+        order.confirm();
+    
+        for (OrderItem items : order.getOrderItems()) {
+            if (items.getProduct().getProductstatus() != ProductStatus.ACTIVE) {
+                throw new ProductNotAvailableException();
+            }
+            items.getProduct().decreaseStock(items.getQuantity());
+            
+        }
+
+    }
 
 }
